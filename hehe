@@ -1,20 +1,20 @@
-// Left side motors (front + back wired together)
-const int IN1 = 5;
-const int IN2 = 6;
-const int ENA = 9;   // PWM pin, left speed
+// Left motors (Motor A on the driver IC)
+const int IN1 = 2;
+const int IN2 = 4;
+const int EN1 = 3;   // PWM pin
 
-// Right side motors (front + back wired together)
-const int IN3 = 7;
-const int IN4 = 8;
-const int ENB = 10;  // PWM pin, right speed
+// Right motors (Motor B on the driver IC)
+const int IN3 = 6;
+const int IN4 = 7;
+const int EN2 = 5;   // PWM pin
 
 void setup() {
   pinMode(IN1, OUTPUT);
   pinMode(IN2, OUTPUT);
-  pinMode(ENA, OUTPUT);
+  pinMode(EN1, OUTPUT);
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
-  pinMode(ENB, OUTPUT);
+  pinMode(EN2, OUTPUT);
 }
 
 void loop() {
@@ -32,29 +32,29 @@ void loop() {
 void moveForward(int speed) {
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
-  analogWrite(ENA, speed);
+  analogWrite(EN1, speed);
 
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
-  analogWrite(ENB, speed);
+  analogWrite(EN2, speed);
 }
 
 void moveBackward(int speed) {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
-  analogWrite(ENA, speed);
+  analogWrite(EN1, speed);
 
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
-  analogWrite(ENB, speed);
+  analogWrite(EN2, speed);
 }
 
 void stopMotors() {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
-  analogWrite(ENA, 0);
+  analogWrite(EN1, 0);
 
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  analogWrite(ENB, 0);
+  analogWrite(EN2, 0);
 }
