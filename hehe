@@ -1,3 +1,4 @@
+
 // Left motors (Motor A on the driver IC)
 const int IN1 = 2;
 const int IN2 = 4;
@@ -18,13 +19,27 @@ void setup() {
 }
 
 void loop() {
+  // Move Forward
   moveForward(200);
   delay(2000);
   stopMotors();
   delay(500);
 
+  // Turn Right
+  turnRight(200);
+  delay(1000);
+  stopMotors();
+  delay(500);
+
+  // Move Backward
   moveBackward(200);
   delay(2000);
+  stopMotors();
+  delay(500);
+
+  // Turn Left
+  turnLeft(200);
+  delay(1000);
   stopMotors();
   delay(500);
 }
@@ -42,6 +57,28 @@ void moveForward(int speed) {
 void moveBackward(int speed) {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
+  analogWrite(EN1, speed);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(EN2, speed);
+}
+
+void turnLeft(int speed) {
+  // Left motor backward, Right motor forward
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(EN1, speed);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(EN2, speed);
+}
+
+void turnRight(int speed) {
+  // Left motor forward, Right motor backward
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
   analogWrite(EN1, speed);
 
   digitalWrite(IN3, LOW);
